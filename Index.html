@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Carol Didacus 💘</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffb6c1, #ff4d6d);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  text-align: center;
+  color: white;
+}
+
+.container {
+  max-width: 550px;
+  padding: 20px;
+  position: relative;
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.3rem;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
+
+img {
+  width: 260px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  transition: 0.3s ease;
+}
+
+.buttons {
+  position: relative;
+  height: 180px;
+}
+
+button {
+  padding: 14px 28px;
+  font-size: 18px;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  position: absolute;
+}
+
+#yesBtn {
+  background-color: white;
+  color: #ff4d6d;
+  font-weight: 600;
+  left: 50%;
+  transform: translateX(-130%);
+}
+
+#yesBtn:hover {
+  transform: translateX(-130%) scale(1.15);
+}
+
+#noBtn {
+  background-color: #333;
+  color: white;
+  left: 50%;
+  transform: translateX(30%);
+}
+
+.celebrate {
+  animation: pop 0.6s ease forwards;
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  animation: fall linear forwards;
+  z-index: 999;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(720deg); }
+}
+
+.footer-message {
+  margin-top: 15px;
+  font-size: 1.2rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+  <h1 id="question">Carol Didacus… 💖</h1>
+  <p id="subtext">
+    My beautiful Angry Nugget 🥺✨ <br><br>
+    Will you be my Valentine?
+  </p>
+
+  <!-- Begging Puppy Eyes -->
+  <img id="gif" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" alt="Begging Puppy">
+
+  <div class="buttons">
+    <button id="yesBtn">Yes 💘</button>
+    <button id="noBtn">No 💔</button>
+  </div>
+
+  <div class="footer-message" id="response"></div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const gif = document.getElementById("gif");
+const question = document.getElementById("question");
+const subtext = document.getElementById("subtext");
+const response = document.getElementById("response");
+
+let noClickCount = 0;
+
+const desperateTexts = [
+  "Are you sure??",
+  "Carol please 😭",
+  "Angry Nugget don't do this",
+  "I will buy snacks",
+  "Unlimited cuddles??",
+  "I’ll let you pick the movie",
+  "Think carefully 👀",
+  "I am emotionally fragile",
+  "This button is tired",
+  "Just press Yes 😭💘"
+];
+
+function moveNoButton() {
+  const buttonWidth = noBtn.offsetWidth;
+  const buttonHeight = noBtn.offsetHeight;
+
+  const maxX = window.innerWidth - buttonWidth - 20;
+  const maxY = window.innerHeight - buttonHeight - 20;
+
+  const randomX = Math.random() * maxX;
+  const randomY = Math.random() * maxY;
+
+  noBtn.style.left = randomX + "px";
+  noBtn.style.top = randomY + "px";
+
+  noBtn.innerText = desperateTexts[noClickCount % desperateTexts.length];
+
+  noClickCount++;
+
+  // Shrink slightly every time
+  const scaleAmount = Math.max(1 - noClickCount * 0.05, 0.4);
+  noBtn.style.transform = `scale(${scaleAmount})`;
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("touchstart", function(e) {
+  e.preventDefault();
+  moveNoButton();
+});
+
+yesBtn.addEventListener("click", function() {
+
+  question.innerText = "SHE SAID YES!!! 💖💖💖";
+  subtext.innerText = "Best decision ever made by Angry Nugget 😌✨";
+  response.innerText = "Prepare for snacks, kisses, and elite Valentine treatment.";
+
+  gif.src = "https://media.giphy.com/media/111ebonMs90YLu/giphy.gif";
+  gif.classList.add("celebrate");
+
+  yesBtn.style.display = "none";
+  noBtn.style.display = "none";
+
+  startConfetti();
+});
+
+function startConfetti() {
+  for (let i = 0; i < 150; i++) {
+    const confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+
+    confetti.style.left = Math.random() * window.innerWidth + "px";
+    confetti.style.backgroundColor =
+      ["#ffffff", "#ffe066", "#ff4d6d", "#8ce99a", "#74c0fc"][Math.floor(Math.random() * 5)];
+
+    confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    document.body.appendChild(confetti);
+
+    setTimeout(() => confetti.remove(), 5000);
+  }
+}
+</script>
+
+</body>
+</html>
